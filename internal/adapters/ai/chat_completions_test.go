@@ -36,8 +36,6 @@ func TestSendChatCompletionRequestSetsGitHubModelsHeadersForCopilot(t *testing.T
 		"https://models.github.ai/inference",
 		"test-token",
 		chatCompletionRequest{Model: "openai/gpt-4.1"},
-		"chat",
-		"completions",
 	)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

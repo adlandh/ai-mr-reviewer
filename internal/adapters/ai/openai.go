@@ -31,7 +31,7 @@ func (c *OpenAIClient) ReviewCode(ctx context.Context, diff string) (string, err
 		Temperature: 0,
 	}
 
-	return sendChatCompletionRequest(ctx, c.http, "openai", c.baseURL, c.apiKey, reqBody, "chat", "completions")
+	return sendChatCompletionRequest(ctx, c.http, "openai", c.baseURL, c.apiKey, reqBody)
 }
 
 var _ domain.AIProviderPort = (*OpenAIClient)(nil)
