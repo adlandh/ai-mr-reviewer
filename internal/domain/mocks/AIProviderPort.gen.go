@@ -16,10 +16,19 @@ func NewAIProviderPort(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *AIProviderPort {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &AIProviderPort{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -71,7 +80,7 @@ type AIProviderPort_ReviewCode_Call struct {
 // ReviewCode is a helper method to define mock.On call
 //   - ctx context.Context
 //   - diff string
-func (_e *AIProviderPort_Expecter) ReviewCode(ctx interface{}, diff interface{}) *AIProviderPort_ReviewCode_Call {
+func (_e *AIProviderPort_Expecter) ReviewCode(ctx any, diff any) *AIProviderPort_ReviewCode_Call {
 	return &AIProviderPort_ReviewCode_Call{Call: _e.mock.On("ReviewCode", ctx, diff)}
 }
 
