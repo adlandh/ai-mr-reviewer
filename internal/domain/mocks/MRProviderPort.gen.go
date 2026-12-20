@@ -17,10 +17,19 @@ func NewMRProviderPort(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MRProviderPort {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MRProviderPort{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -65,7 +74,7 @@ type MRProviderPort_AddMergeRequestDiscussion_Call struct {
 //   - file string
 //   - line int
 //   - note string
-func (_e *MRProviderPort_Expecter) AddMergeRequestDiscussion(ctx interface{}, file interface{}, line interface{}, note interface{}) *MRProviderPort_AddMergeRequestDiscussion_Call {
+func (_e *MRProviderPort_Expecter) AddMergeRequestDiscussion(ctx any, file any, line any, note any) *MRProviderPort_AddMergeRequestDiscussion_Call {
 	return &MRProviderPort_AddMergeRequestDiscussion_Call{Call: _e.mock.On("AddMergeRequestDiscussion", ctx, file, line, note)}
 }
 
@@ -131,7 +140,7 @@ type MRProviderPort_DeleteBotCommentsExceptResolved_Call struct {
 
 // DeleteBotCommentsExceptResolved is a helper method to define mock.On call
 //   - ctx context.Context
-func (_e *MRProviderPort_Expecter) DeleteBotCommentsExceptResolved(ctx interface{}) *MRProviderPort_DeleteBotCommentsExceptResolved_Call {
+func (_e *MRProviderPort_Expecter) DeleteBotCommentsExceptResolved(ctx any) *MRProviderPort_DeleteBotCommentsExceptResolved_Call {
 	return &MRProviderPort_DeleteBotCommentsExceptResolved_Call{Call: _e.mock.On("DeleteBotCommentsExceptResolved", ctx)}
 }
 
@@ -193,7 +202,7 @@ type MRProviderPort_GetExistingComments_Call struct {
 
 // GetExistingComments is a helper method to define mock.On call
 //   - ctx context.Context
-func (_e *MRProviderPort_Expecter) GetExistingComments(ctx interface{}) *MRProviderPort_GetExistingComments_Call {
+func (_e *MRProviderPort_Expecter) GetExistingComments(ctx any) *MRProviderPort_GetExistingComments_Call {
 	return &MRProviderPort_GetExistingComments_Call{Call: _e.mock.On("GetExistingComments", ctx)}
 }
 
@@ -255,7 +264,7 @@ type MRProviderPort_GetMergeRequestChanges_Call struct {
 
 // GetMergeRequestChanges is a helper method to define mock.On call
 //   - ctx context.Context
-func (_e *MRProviderPort_Expecter) GetMergeRequestChanges(ctx interface{}) *MRProviderPort_GetMergeRequestChanges_Call {
+func (_e *MRProviderPort_Expecter) GetMergeRequestChanges(ctx any) *MRProviderPort_GetMergeRequestChanges_Call {
 	return &MRProviderPort_GetMergeRequestChanges_Call{Call: _e.mock.On("GetMergeRequestChanges", ctx)}
 }
 

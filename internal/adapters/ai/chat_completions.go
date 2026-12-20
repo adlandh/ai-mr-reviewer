@@ -31,14 +31,13 @@ func sendChatCompletionRequest(
 	baseURL string,
 	apiKey string,
 	reqBody chatCompletionRequest,
-	endpointParts ...string,
 ) (string, error) {
 	body, err := json.Marshal(reqBody)
 	if err != nil {
 		return "", fmt.Errorf("marshal request: %w", err)
 	}
 
-	endpoint, _ := url.JoinPath(baseURL, endpointParts...)
+	endpoint, _ := url.JoinPath(baseURL, "chat", "completions")
 
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {

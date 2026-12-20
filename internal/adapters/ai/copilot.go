@@ -31,7 +31,7 @@ func (c *CopilotClient) ReviewCode(ctx context.Context, diff string) (string, er
 		Temperature: 0,
 	}
 
-	return sendChatCompletionRequest(ctx, c.http, "copilot", c.baseURL, c.apiKey, reqBody, "chat", "completions")
+	return sendChatCompletionRequest(ctx, c.http, "copilot", c.baseURL, c.apiKey, reqBody)
 }
 
 var _ domain.AIProviderPort = (*CopilotClient)(nil)
